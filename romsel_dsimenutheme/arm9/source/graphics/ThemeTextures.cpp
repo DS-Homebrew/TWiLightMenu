@@ -1214,20 +1214,24 @@ void ThemeTextures::loadBoxArtToMem(const char *filename, int num) {
 		return;
 	}
 
-	extern off_t getFileSize(const char *fileName);
-	off_t filesize = getFileSize(filename);
-
-	if (filesize == 0 || filesize > 0xB000) {
+	// One open for the size check and the read (getFileSize() resolved the path again)
+	FILE *file = fopen(filename, "rb");
+	if (!file) {
 		boxArtFound[num] = false;
-		//filename = "nitro:/graphics/boxart_unknown.bmp";
-		//file = fopen(filename, "rb");
 		return;
 	}
 
-	boxArtFound[num] = true;
+	fseek(file, 0, SEEK_END);
+	const long filesize = ftell(file);
+	if (filesize <= 0 || filesize > 0xB000) {
+		boxArtFound[num] = false;
+		fclose(file);
+		return;
+	}
+	fseek(file, 0, SEEK_SET);
 
-	FILE *file = fopen(filename, "rb");
-	fread(boxArtCache+(num*0xB000), 1, 0xB000, file);
+	boxArtFound[num] = true;
+	fread(boxArtCache+(num*0xB000), 1, filesize, file);
 	fclose(file);
 }
 
