@@ -947,7 +947,7 @@ void defaultExitHandler()
 	}
 	if (ms().macroMode) {
 		powerOff(PM_BACKLIGHT_TOP);
-	} else if(!wasBacklightOff) {
+	} else {
 		powerOn(PM_BACKLIGHT_TOP);
 	}
 	if (ms().showMainMenu) {
