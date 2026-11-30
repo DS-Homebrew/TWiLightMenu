@@ -7,9 +7,9 @@
 - [ ] Yes, I have read and understood the [AI usage guidelines](https://github.com/DS-Homebrew/TWiLightMenu/blob/master/AI-GUIDELINES.md)
 - [ ] No
 
-#### What was AI used for?
+#### What was done on your side?
 
-<!-- Specify what was AI used for. You can remove this field if it has not been used. -->
+<!-- Specify what you've done outside of the AI tool for this PR. You can remove this field if AI has not been used. -->
 
 #### Where have you tested it?
 
