@@ -50,7 +50,6 @@
 
 int currentTheme = 0;
 bool currentMacroMode = false;
-bool wasBacklightOff = false;
 // static TWLSettings::TExploit previousDSiWareExploit = TWLSettings::EExploitNone;
 static int previousSysRegion = 0;
 
@@ -1008,18 +1007,14 @@ void customSleep() {
 		powerOff(PM_BACKLIGHT_TOP);
 	}
 	powerOff(PM_BACKLIGHT_BOTTOM);
-	irqDisable(IRQ_VBLANK & IRQ_VCOUNT);
 	while (keysHeld() & KEY_LID) {
 		scanKeys();
 		swiWaitForVBlank();
 	}
-	irqEnable(IRQ_VBLANK & IRQ_VCOUNT);
-	if(!wasBacklightOff) {
-		if (!currentMacroMode) {
-			powerOn(PM_BACKLIGHT_TOP);
-		}
-		powerOn(PM_BACKLIGHT_BOTTOM);
+	if (!currentMacroMode) {
+		powerOn(PM_BACKLIGHT_TOP);
 	}
+	powerOn(PM_BACKLIGHT_BOTTOM);
 	mmResume();
 	fadeType = true;
 	*(int*)0x02003004 = 2; // Fade in sound
@@ -1050,8 +1045,6 @@ int settingsMode(void)
 	snd().init();
 	keysSetRepeat(25, 5);
 	
-	wasBacklightOff = sys().isRegularDS() && (REG_POWERCNT & 0xC) == 0;
-
 	bool widescreenFound = false;
 	bool lumaFound = false;
 	if (sdFound() && ms().consoleModel >= 2 && (!isDSiMode() || !sys().arm7SCFGLocked())) {
