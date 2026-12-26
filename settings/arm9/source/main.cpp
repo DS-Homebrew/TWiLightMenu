@@ -1442,7 +1442,7 @@ int settingsMode(void)
 
 	if (dsiFeatures()) {
 		bootstrapPage
-			.option(STR_DSI_WIFI, (ms().consoleModel < 2) ? STR_DESCRIPTION_DSI_WIFI : STR_DESCRIPTION_3DS_WIFI, Option::Bool(&bs().dsiWifi), {STR_ON, STR_OFF}, {true, false});
+			.option(STR_WPA_WIFI, STR_DESCRIPTION_WPA_WIFI, Option::Bool(&bs().dsiWifi), {STR_ON, STR_OFF}, {true, false});
 	}
 
 	bootstrapPage
