@@ -1440,6 +1440,11 @@ int settingsMode(void)
 			.option(STR_LOAD_BOOTLOADER, STR_DESCRIPTION_LOAD_BOOTLOADER, Option::Bool(&ms().btsrpBootloaderDirect), {STR_DIRECT, STR_THRU_NDS_BS}, {true, false});
 	}
 
+	if (dsiFeatures()) {
+		bootstrapPage
+			.option(STR_DSI_WIFI, (ms().consoleModel < 2) ? STR_DESCRIPTION_DSI_WIFI : STR_DESCRIPTION_3DS_WIFI, Option::Bool(&bs().dsiWifi), {STR_ON, STR_OFF}, {true, false});
+	}
+
 	bootstrapPage
 		.option(STR_BOOTSTRAP, STR_DESCRIPTION_BOOTSTRAP_1, Option::Bool((bool *)&ms().bootstrapFile), {STR_NIGHTLY, STR_RELEASE}, {true, false})
 		.option(STR_DEBUG, STR_DESCRIPTION_DEBUG_1, Option::Bool(&bs().debug), {STR_ON, STR_OFF}, {true, false})

@@ -18,6 +18,7 @@ BootstrapSettings::BootstrapSettings()
 	soundFreq = TWLSettings::EFreq32KHz;
 	sdNand = false;
 	consoleModel = TWLSettings::EDSiRetail;
+	dsiWifi = false;
 	bootstrapHotkey = KEY_L | KEY_DOWN | KEY_SELECT;
 	saveRelocation = TWLSettings::ERelocOnSDCard;
 }
@@ -41,6 +42,7 @@ void BootstrapSettings::loadSettings()
 	soundFreq = (TWLSettings::TSoundFreq)bootstrapini.GetInt( "NDS-BOOTSTRAP", "SOUND_FREQ", soundFreq);
 	sdNand = bootstrapini.GetInt( "NDS-BOOTSTRAP", "SDNAND", sdNand);
 	consoleModel = (TWLSettings::TConsoleModel)bootstrapini.GetInt("NDS-BOOTSTRAP", "CONSOLE_MODEL", consoleModel);
+	dsiWifi = bootstrapini.GetInt( "NDS-BOOTSTRAP", "DSI_WIFI", dsiWifi);
 	bootstrapHotkey = strtol(bootstrapini.GetString("NDS-BOOTSTRAP", "HOTKEY", "284").c_str(), NULL, 16);
 	screenSwapHotkey = strtol(bootstrapini.GetString("NDS-BOOTSTRAP", "SCREEN_SWAP_HOTKEY", "740").c_str(), NULL, 16);
 	saveRelocation = (TWLSettings::TSaveRelocation)bootstrapini.GetInt( "NDS-BOOTSTRAP", "SAVE_RELOCATION", saveRelocation);
@@ -65,6 +67,9 @@ void BootstrapSettings::saveSettings()
 	bootstrapini.SetInt( "NDS-BOOTSTRAP", "SLEEP_MODE", ms().sleepMode);
 	bootstrapini.SetInt( "NDS-BOOTSTRAP", "SOUND_FREQ", ms().soundFreq);
 	bootstrapini.SetInt( "NDS-BOOTSTRAP", "CONSOLE_MODEL", consoleModel);
+	if (dsiFeatures()) {
+		bootstrapini.SetInt( "NDS-BOOTSTRAP", "DSI_WIFI", dsiWifi);
+	}
 
 	char hotkey[8] = {0};
 	itoa(bootstrapHotkey, hotkey, 16);

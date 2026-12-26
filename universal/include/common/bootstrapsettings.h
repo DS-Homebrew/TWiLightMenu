@@ -44,6 +44,7 @@ public:
 	TWLSettings::TSoundFreq soundFreq;
 	bool sdNand;
 	TWLSettings::TConsoleModel consoleModel;
+	bool dsiWifi;
 	int bootstrapHotkey;
 	int screenSwapHotkey;
 	TWLSettings::TSaveRelocation saveRelocation;
