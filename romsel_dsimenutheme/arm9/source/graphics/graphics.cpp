@@ -1895,6 +1895,11 @@ ITCM_CODE void drawCurrentTime() {
 	if (currentTime[0] == ' ')
 		currentTime[0] = '0';
 	currentTime[2] = showColon ? ':' : ' ';
+	const std::string &timeFmt = ms().show12hrClock
+		? (tc().timeFormat12().empty() ? STR_TIME_FORMAT_12 : tc().timeFormat12())
+		: (tc().timeFormat24().empty() ? STR_TIME_FORMAT_24 : tc().timeFormat24());
+	if (timeFmt.find("%S") != std::string::npos && currentTime.size() > 5)
+		currentTime[5] = currentTime[2];
 
 	if (currentTime == loadedTime && !reloadTime)
 		return;

@@ -4,6 +4,7 @@
 
 #include "common/twlmenusettings.h"
 #include "common/tonccpy.h"
+#include "graphics/ThemeConfig.h"
 #include "language.h"
 
 tm iTimeParts;
@@ -19,7 +20,8 @@ std::string getDate(void)
 	const struct tm *time = localtime(&raw);
 
 	char buf[24];
-	strftime(buf, sizeof(buf), STR_DATE_FORMAT.c_str(), time);
+	const std::string &fmt = tc().dateFormat().empty() ? STR_DATE_FORMAT : tc().dateFormat();
+	strftime(buf, sizeof(buf), fmt.c_str(), time);
 	return std::string(buf);
 }
 
@@ -34,6 +36,9 @@ std::string retTime(void)
 	const struct tm *Time = localtime(&Raw);
 
 	char buf[24];
-	strftime(buf, sizeof(buf), ms().show12hrClock ? STR_TIME_FORMAT_12.c_str() : STR_TIME_FORMAT_24.c_str(), Time);
+	const std::string &fmt = ms().show12hrClock
+		? (tc().timeFormat12().empty() ? STR_TIME_FORMAT_12 : tc().timeFormat12())
+		: (tc().timeFormat24().empty() ? STR_TIME_FORMAT_24 : tc().timeFormat24());
+	strftime(buf, sizeof(buf), fmt.c_str(), Time);
 	return std::string(buf);
 }
