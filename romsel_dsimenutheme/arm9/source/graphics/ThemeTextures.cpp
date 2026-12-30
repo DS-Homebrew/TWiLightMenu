@@ -1224,6 +1224,14 @@ void ThemeTextures::loadBoxArtToMem(const char *filename, int num) {
 	fclose(file);
 }
 
+static int boxArtTop(int height) {
+	int y = (SCREEN_HEIGHT - height) / 2;
+	int maxBottom = tc().boxArtMaxBottom();
+	if (maxBottom > 0)
+		y = std::max(0, std::min(y, maxBottom - height));
+	return y;
+}
+
 bool ThemeTextures::drawBoxArt(const char *filename, bool inMem) {
 	logPrint("drawBoxArt\n");
 
@@ -1292,7 +1300,7 @@ bool ThemeTextures::drawBoxArtBmp(const char *filename, bool inMem) {
 	u16* bmpImageBuffer2 = boxArtColorDeband ? new u16[256 * 192] : NULL;
 
 	imageXpos = (256-boxArtWidth)/2;
-	imageYpos = (192-boxArtHeight)/2;
+	imageYpos = boxArtTop(boxArtHeight);
 
 	if (!inMem) fseek(file, 0x1C, SEEK_SET);
 	u8 bitsPerPixel = inMem ? fileMem[0x1C] : fgetc(file);
@@ -1509,7 +1517,7 @@ bool ThemeTextures::drawBoxArtPng(const char *filename, bool inMem) {
 	u16* bmpImageBuffer2 = boxArtColorDeband ? new u16[256 * 192] : NULL;
 
 	imageXpos = (256-boxArtWidth)/2;
-	imageYpos = (192-boxArtHeight)/2;
+	imageYpos = boxArtTop(boxArtHeight);
 
 	int photoXstart = imageXpos;
 	int photoXend = imageXpos+boxArtWidth;
@@ -1595,7 +1603,7 @@ bool ThemeTextures::drawBoxArtPng(const char *filename, bool inMem) {
 void ThemeTextures::drawOverBoxArt(uint photoWidth, uint photoHeight) {
 	if (boxArtWidth == 0 || boxArtHeight == 0) return;
 	uint boxArtX = (SCREEN_WIDTH - boxArtWidth) / 2;
-	uint boxArtY = (SCREEN_HEIGHT - boxArtHeight) / 2;
+	uint boxArtY = boxArtTop(boxArtHeight);
 
 	beginBgSubModify();
 

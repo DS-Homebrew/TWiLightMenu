@@ -16,6 +16,7 @@ ThemeConfig::ThemeConfig()
 	_shoulderRRenderY(172), _shoulderRRenderX(178), _shoulderRTextY(257), _shoulderRTextX(238), _shoulderRTextAlign(-1),
 	_volumeRenderY(4), _volumeRenderX(16), _batteryRenderY(5), _batteryRenderX(235), _usernameRenderY(3), _usernameRenderX(28),
 	_usernameRenderXDS(4), _usernameEdgeAlpha(true), _dateRenderY(5), _dateRenderX(162), _timeRenderY(5), _timeRenderX(200),
+	_dateFormat(""), _timeFormat12(""), _timeFormat24(""), _boxArtMaxBottom(0),
 	// _photoRenderY(24), _photoRenderX(179),
 	_bipsUserPalette(false), _boxUserPalette(false), _boxEmptyUserPalette(false), _boxFullUserPalette(false),
 	_braceUserPalette(false), _bubbleUserPalette(false), _buttonArrowUserPalette(true), _cornerButtonUserPalette(false),
@@ -61,6 +62,13 @@ int ThemeConfig::getInt(CIniFile &ini, const std::string &item, int defaultVal) 
 		return ini.GetInt("MACRO", item, ini.GetInt("THEME", item, defaultVal));
 
 	return ini.GetInt("THEME", item, defaultVal);
+}
+
+std::string ThemeConfig::getString(CIniFile &ini, const std::string &item, const std::string &defaultVal) {
+	if (ms().macroMode)
+		return ini.GetString("MACRO", item, ini.GetString("THEME", item, defaultVal));
+
+	return ini.GetString("THEME", item, defaultVal);
 }
 
 void ThemeConfig::loadConfig() {
@@ -114,6 +122,10 @@ void ThemeConfig::loadConfig() {
 	_dateRenderX = getInt(themeConfig, "DateRenderX", _dateRenderX);
 	_timeRenderY = getInt(themeConfig, "TimeRenderY", _timeRenderY);
 	_timeRenderX = getInt(themeConfig, "TimeRenderX", _timeRenderX);
+	_dateFormat = getString(themeConfig, "DateFormat", _dateFormat);
+	_timeFormat12 = getString(themeConfig, "TimeFormat12", _timeFormat12);
+	_timeFormat24 = getString(themeConfig, "TimeFormat24", _timeFormat24);
+	_boxArtMaxBottom = getInt(themeConfig, "BoxArtMaxBottom", _boxArtMaxBottom);
 
 	_bipsUserPalette = getInt(themeConfig, "BipsUserPalette", _bipsUserPalette);
 	_boxUserPalette = getInt(themeConfig, "BoxUserPalette", _boxUserPalette);

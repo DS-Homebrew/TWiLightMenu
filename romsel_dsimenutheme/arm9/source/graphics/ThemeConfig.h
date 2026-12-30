@@ -10,6 +10,7 @@
 class ThemeConfig {
 private:
 	int getInt(CIniFile &ini, const std::string &item, int defaultVal);
+	std::string getString(CIniFile &ini, const std::string &item, const std::string &defaultVal);
 
 	int _startBorderRenderY;
 	int _startBorderSpriteW;
@@ -59,6 +60,10 @@ private:
 	int _dateRenderX;
 	int _timeRenderY;
 	int _timeRenderX;
+	std::string _dateFormat;
+	std::string _timeFormat12;
+	std::string _timeFormat24;
+	int _boxArtMaxBottom;
 
 	// int _photoRenderY;
 	// int _photoRenderX;
@@ -204,6 +209,10 @@ public:
 	int dateRenderX() const { return _dateRenderX; }
 	int timeRenderY() const { return _timeRenderY; }
 	int timeRenderX() const { return _timeRenderX; }
+	const std::string &dateFormat() const { return _dateFormat; }
+	const std::string &timeFormat12() const { return _timeFormat12; }
+	const std::string &timeFormat24() const { return _timeFormat24; }
+	int boxArtMaxBottom() const { return _boxArtMaxBottom; }
 
 	// int photoRenderY() const { return _photoRenderY; }
 	// int photoRenderX() const { return _photoRenderX; }
